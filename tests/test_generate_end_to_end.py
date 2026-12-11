@@ -65,6 +65,7 @@ class EndToEndTest(unittest.TestCase):
             city = yaml.safe_load(open(f"{tmp}/data/automatic/name.namenet_city.yaml"))
             self.assertEqual(list(city), ["Q100-e"])
             self.assertEqual(city["Q100-e"]["partOfSpeech"], "e")
+            self.assertEqual(city["Q100-e"]["ili"], "")
             self.assertEqual(city["Q100-e"]["instance_hypernym"], ["00000001-n"])
 
             human = yaml.safe_load(open(f"{tmp}/data/automatic/name.namenet_human.yaml"))

@@ -119,6 +119,9 @@ def process_entry(qid, cursor, hyps, wd2entry, f, lexfiles, addendum, lemmas=[],
             }
         if mero:
             entry["mero_member"] = list(set(mero))
+        # Empty means "deliberately no ILI"; without it, EWE marks the synset as a
+        # proposed new ILI concept (ili="in")
+        entry["ili"] = ""
         yaml.dump({new_id: entry}, f, sort_keys=False)
         return new_id, entry
 
